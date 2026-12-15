@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both the empty and singleton label intervals have the expected cardinalities. The separate root hypothesis is what excludes empty inputs.",
+      "clause": "finite-labeled-posets",
+      "conclusion": "Every labeled-poset pair in the source has representatives in the target, and every target input decodes to a source pair.",
+      "definitions": "The paper defines a labeling as a bijection onto the positive integers through the poset cardinality (paper.txt 274–277). The label successor map identifies the finite ordinal used by Lean with this interval and preserves all strict comparisons.",
+      "dependencies": "Finite-type cardinality and equivalences with a finite ordinal in Target.lean lines 29–30.",
+      "hypotheses": "Each order and labeling is chosen independently. One may transport any finite ordered set with labels to a finite ordinal of the same size, so quantification over the displayed Lean universe still represents all finite labeled posets up to isomorphism.",
+      "nonvacuity": "For a singleton the unique ordinal label decodes to one. For a root with two leaves, ordinal labels one at the root, zero at one leaf, and two at the other yield a strict cover and a weak cover.",
+      "quantifiers": "Target.lean lines 29–30 quantify over two carriers, a finite-type structure and partial order on each, and a separate labeling equivalence for each.",
+      "scope_and_credit": "The quantification follows Aval, Djenabou, and McNamara’s labeled-poset convention in §2.2 and their pairwise distinction claim in Conjecture 1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton graph is connected and acyclic. A disconnected Hasse graph or an undirected cycle fails the condition.",
+      "clause": "undirected-hasse-tree",
+      "conclusion": "The graph hypothesis selects exactly posets whose Hasse diagram is a tree.",
+      "definitions": "The cover relation excludes an intermediate element between strictly ordered vertices. Its disjunction with its converse is precisely undirected Hasse adjacency, as required by paper.txt 135 and 287–288.",
+      "dependencies": "Target.lean lines 4–18 use strict order, the Mathlib simple graph structure, and its tree predicate. The two constructor steps at lines 9 and 13 introduce the proof fields for symmetry and irreflexivity.",
+      "hypotheses": "The graph must be connected and acyclic. The graph record proves symmetry by swapping the two cover alternatives and looplessness by deriving a strict self-comparison from either self-adjacency alternative.",
+      "nonvacuity": "The order with a root below two incomparable leaves has a Hasse graph with two edges joining all three vertices and no cycle.",
+      "quantifiers": "The graph condition is imposed on each of the two posets in Target.lean lines 31–32.",
+      "scope_and_credit": "The Hasse-tree convention is explicit immediately before Conjecture 1.2 (paper.txt 135) and is inherited by the rooted case of Conjecture 1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty poset and a poset with more than one minimal element fail the hypothesis. A singleton has itself as root.",
+      "clause": "unique-minimal-root",
+      "conclusion": "The root is at the bottom, with children above their parents, as in paper.txt 146–147 and 641–642.",
+      "definitions": "A vertex is minimal when no vertex lies strictly below it. This is exactly the predicate under unique existence.",
+      "dependencies": "Strict order, finiteness of the carriers, and the unique existence condition in Target.lean line 19.",
+      "hypotheses": "Both rooted-tree inputs use the same root condition. In a finite poset, descending from any vertex reaches a minimal vertex at or below it. Uniqueness therefore makes the root the least element.",
+      "nonvacuity": "The three-vertex order with two leaves above the root has one minimal vertex.",
+      "quantifiers": "Target.lean line 19 requires one and only one minimal vertex in each tree. Minimality quantifies over all vertices.",
+      "scope_and_credit": "The root convention is the one used by Aval, Djenabou, and McNamara immediately before Conjecture 1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One child and three or more children are excluded. A leaf and the root of a singleton have zero children.",
+      "clause": "full-binary-branching",
+      "conclusion": "Every admissible graph is a full binary rooted tree, and every source tree meets the child-count condition. The children have no prescribed ordering.",
+      "definitions": "The subtype being counted consists of upper covers of the vertex. The finite carrier bounds its cardinality and gives the count of children in the root-at-bottom convention (paper.txt 641–642).",
+      "dependencies": "The cover definition in Target.lean lines 4–5 and the cardinality of the upper-cover subtype in lines 20–22.",
+      "hypotheses": "The count is zero or two. The separate Hasse-tree and root hypotheses give the tree structure, and the child count allows either marking on each edge.",
+      "nonvacuity": "The fork with a root and two leaves has child counts two, zero, and zero.",
+      "quantifiers": "Target.lean lines 20–22 test the number of children of every vertex in both posets.",
+      "scope_and_credit": "The count is exactly the definition in the §5.1 third bullet (paper.txt 991–992). Definition 4.1 separately imposes the outgoing-edge marking condition for fair trees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A weak edge permits equal values. A strict edge forces different values. At a singleton, every value is admissible.",
+      "clause": "cover-markings-and-partitions",
+      "conclusion": "The assignments counted in Lean correspond bijectively to the paper’s partitions under the value shift.",
+      "definitions": "The paper uses label descent for a strict cover and label ascent for a weak cover (paper.txt 296–301). Injective labels on distinct cover endpoints make these markings exhaustive. Taking the successor of each natural assignment value gives a positive-integer assignment and preserves both inequalities.",
+      "dependencies": "The cover relation, the labeling equivalence, and finite saturated chains justify the cover formulation. The paper explicitly states the equivalence at lines 287–301.",
+      "hypotheses": "Every comparable pair in a finite poset is joined by a saturated chain. Weak inequalities compose along that chain. If the endpoint labels descend, some consecutive labels descend, giving at least one strict increase along the chain. Thus cover inequalities give both conditions in Definition 2.3, and its conditions immediately imply the cover inequalities.",
+      "nonvacuity": "On a mixed-marking fork, assign zero to the root and the weak leaf and one to the strict leaf. This is an admissible Lean assignment and decodes to values one, one, and two.",
+      "quantifiers": "For every assignment, Target.lean lines 25–27 apply the weak inequality to every cover and the strict inequality to every cover with descending labels.",
+      "scope_and_credit": "These are Stanley’s labeled-poset partitions as used in Definition 2.3 of the cited paper. The mixed fork falls outside the fair-tree hypothesis of Definition 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any profile of the wrong total degree has coefficient zero because the fibers partition the vertex set. In particular the zero profile has coefficient zero for either nonempty tree.",
+      "clause": "enumerator-coefficients",
+      "conclusion": "Profile-by-profile equality is exactly equality of the full formal series after shifting indices.",
+      "definitions": "Equation (3) gives each assignment a monomial whose exponents are the sizes of the value fibers (paper.txt 332–338). Lean counts assignments whose fiber cardinality matches the profile at every index. Reindexing each natural coordinate by its successor matches the variable indices in the paper and bijects the profile spaces.",
+      "dependencies": "Finite cardinality, finitely supported functions with natural coefficients, and the partition inequalities in Target.lean lines 23–28 underlie the count.",
+      "hypotheses": "Each assignment counted by a profile has all its values in the finite support of that profile, since an attained value has a nonempty fiber. With finite domain this makes the subtype of assignments finite and its natural cardinality an ordinary count.",
+      "nonvacuity": "On the mixed fork, the profile with exponent two at value zero and exponent one at value one has coefficient one. The strict leaf must have value one and the remaining two vertices must have value zero.",
+      "quantifiers": "Target.lean lines 23–28 define a count for each finitely supported exponent profile. Line 33 requires the two counts to agree for every profile.",
+      "scope_and_credit": "Equation (3) supplies the enumerator. The target compares its complete coefficient data.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has no covers, so the marking condition is vacuous there. The order-isomorphism requirement still applies.",
+      "clause": "injectivity-up-to-marked-isomorphism",
+      "conclusion": "The witness is precisely an isomorphism of labeled posets in the paper’s sense (paper.txt 302–307). Such an isomorphism also transports admissible assignments bijectively with the same fiber sizes, which confirms that the equality question uses the indicated isomorphism relation.",
+      "definitions": "An order isomorphism sends covers bijectively to covers. The biconditional preserves strictness in both directions and thereby preserves weakness, since each cover receives exactly one marking.",
+      "dependencies": "The target uses a Mathlib order isomorphism and the strict descent test from its coefficient definition. It invokes no injectivity theorem.",
+      "hypotheses": "Both trees are rooted and full binary. The coefficient comparison ranges over all finitely supported profiles. The labelings may give the two outgoing covers of a parent different markings.",
+      "nonvacuity": "For a mixed-marking fork and an isomorphic copy with transported labels, assignment transport gives equal coefficients and the order isomorphism carries one strict cover and one weak cover.",
+      "quantifiers": "Target.lean lines 29–35 quantify over both finite labeled posets, take their tree conditions and coefficient equality as hypotheses, and quantify over all covers of the first poset for the isomorphism witness.",
+      "scope_and_credit": "Conjecture 1.3 (paper.txt 154) supplies the implication. The §5.1 third bullet (991–992) supplies the full binary restriction. Theorem 4.4 (718–722) establishes the case where both inputs are fair.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b2d4f1cc6dc94d7320016f5783c45840569940157df3f7c11864538f0778aa01",
+  "repository": "lean4human/L4H-20261215-130006-F2A9-PartitionEnumeratorsDistinguishLabeledBinaryTrees",
+  "reviewer_operation": "site-review-LuOv5PeEQPK5VX6XMl46lwyYfIyoerKolLqnOPgF0eg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper credits Jean-Christophe Aval, Karimatou Djenabou, and Peter R. W. McNamara and gives DOI 10.5802/alco.273 (paper.txt lines 4–7). The third bullet of §5.1 on journal page 611, PDF page 18, reads (paper.txt lines 991–992) “A special case of Conjecture 1.3 worthy of consideration is that of binary trees,\n        defined here as rooted trees where every element has exactly 0 or 2 children.” Conjecture 1.3 supplies the injectivity claim (line 154). The Hasse-tree and unique-minimal-root conventions appear at lines 135 and 146–147, and the direction to children at lines 641–642. Definition 2.3 and the discussion at lines 274–307 supply the labeling, partition, and isomorphism conventions, with equation (3) at lines 332–338 supplying the coefficients. Together these passages account for the README statement and every mathematical component of the Lean declaration, including both independently quantified trees and the direction of the implication. The paper states the fair-tree restriction separately in Definition 4.1 and Theorem 4.4 (lines 643–646 and 718–722). The binary-tree bullet retains Conjecture 1.3’s allowance of arbitrary markings. Question 5.5 in §5.4 (lines 1090–1104) compares multisets of chromatic quasisymmetric functions over orientations of undirected trees and has a different domain and invariant.",
+  "source_digest": "c148e83feda9d4b29d58e05f3cb1fee7b7af442aeed21756512cd5804684b8bd",
+  "target_id": "proposition"
+}
