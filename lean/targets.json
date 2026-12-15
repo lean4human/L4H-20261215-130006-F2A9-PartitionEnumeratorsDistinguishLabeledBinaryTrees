@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-130006-F2A9-PartitionEnumeratorsDistinguishLabeledBinaryTrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "999ff1f4cd5597e81b4c82611182ca6ed70120c4dc86426ee9584c4ec5cbbfbb",
+      "source": {
+        "revision": "c64968f38d5696bdefd022e86fd7270c483dd6a1",
+        "path": "README.md",
+        "sha256": "c148e83feda9d4b29d58e05f3cb1fee7b7af442aeed21756512cd5804684b8bd",
+        "authors": [
+          "Jean-Christophe Aval",
+          "Karimatou Djenabou",
+          "Peter R. W. McNamara"
+        ],
+        "locator": "Section Five, subsection One, journal page six hundred eleven, third bullet, the binary tree case of Conjecture One dot Three.",
+        "prior_credit": "Aval, Djenabou, and McNamara singled out the binary tree case. Hasebe and Tsujie established the weak and strict cases for rooted trees, as credited in the article. Theorem Four dot Four of the article covers pairs of fair binary trees, whose child edges at each parent all have the same marking."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $(P,\\omega)$ and $(Q,\\eta)$ be finite labeled posets whose undirected Hasse diagrams are trees. Each poset has a unique minimal element, and each element has exactly zero or two children. A child of $a$ is an element that covers $a$.\n\nDoes equality $K_{(P,\\omega)}(\\mathbf{x})=K_{(Q,\\eta)}(\\mathbf{x})$ always imply the existence of a poset isomorphism $P\\to Q$ preserving the strict or weak marking of every cover?",
+          "title": "Partition enumerators distinguish labeled full binary rooted trees",
+          "value": "This problem asks whether the full partition enumerator recovers both the rooted order and the edge markings when each internal vertex has two children and can carry one strict and one weak child edge."
+        },
+        "zh": {
+          "statement": "设 $(P,\\omega)$ 和 $(Q,\\eta)$ 为有限有标号偏序。两者各自的无向 Hasse 图都是树，各有唯一极小元，且每个元素恰有零个或两个孩子。元素 $a$ 的孩子是覆盖 $a$ 的元素。\n\n若 $K_{(P,\\omega)}(\\mathbf{x})=K_{(Q,\\eta)}(\\mathbf{x})$，是否总存在保持每条覆盖边严格或弱标记的偏序同构 $P\\to Q$？",
+          "title": "偏序分拆枚举函数区分有标号的二叉根树",
+          "value": "这道子题检验当每个内部顶点都有两个孩子且允许一条严格出边和一条弱出边时，完整的分拆枚举函数能否恢复根树偏序及覆盖边标记。"
+        }
+      }
+    }
+  }
 }
