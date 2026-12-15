@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "999ff1f4cd5597e81b4c82611182ca6ed70120c4dc86426ee9584c4ec5cbbfbb",
-      "source": {
-        "revision": "c64968f38d5696bdefd022e86fd7270c483dd6a1",
-        "path": "README.md",
-        "sha256": "c148e83feda9d4b29d58e05f3cb1fee7b7af442aeed21756512cd5804684b8bd",
-        "authors": [
-          "Jean-Christophe Aval",
-          "Karimatou Djenabou",
-          "Peter R. W. McNamara"
-        ],
-        "locator": "Section Five, subsection One, journal page six hundred eleven, third bullet, the binary tree case of Conjecture One dot Three.",
-        "prior_credit": "Aval, Djenabou, and McNamara singled out the binary tree case. Hasebe and Tsujie established the weak and strict cases for rooted trees, as credited in the article. Theorem Four dot Four of the article covers pairs of fair binary trees, whose child edges at each parent all have the same marking."
-      },
       "reading": {
         "en": {
           "statement": "Let $(P,\\omega)$ and $(Q,\\eta)$ be finite labeled posets whose undirected Hasse diagrams are trees. Each poset has a unique minimal element, and each element has exactly zero or two children. A child of $a$ is an element that covers $a$.\n\nDoes equality $K_{(P,\\omega)}(\\mathbf{x})=K_{(Q,\\eta)}(\\mathbf{x})$ always imply the existence of a poset isomorphism $P\\to Q$ preserving the strict or weak marking of every cover?",
@@ -37,7 +23,45 @@
           "title": "偏序分拆枚举函数区分有标号的二叉根树",
           "value": "这道子题检验当每个内部顶点都有两个孩子且允许一条严格出边和一条弱出边时，完整的分拆枚举函数能否恢复根树偏序及覆盖边标记。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A singleton root is allowed and an empty poset fails the unique-minimal-element condition. A vertex with one child or more than two children is excluded. Exponent profiles of incorrect total degree have zero coefficient.",
+        "correspondence": {
+          "conclusion": "There exists an order isomorphism preserving the marking of every cover.",
+          "correspondence": "The target encodes covers and the undirected Hasse graph directly. Shifting labels and assignment values by one identifies the two indexing conventions. Counts of fibers give the monomial exponents. The order isomorphism and the biconditional for descending labels transport both markings.",
+          "definitions": "The Hasse graph joins two vertices exactly when either covers the other. The root is the unique minimal vertex and children are upper covers. A cover is strict for a label descent and weak for a label ascent. A partition is a positive-integer assignment that is nondecreasing along every cover and strictly increasing along strict covers. A coefficient counts such partitions with the specified multiplicity of each value.",
+          "hypotheses": "Both finite labeled posets independently satisfy the rooted full binary tree conditions. Their enumerators agree at every monomial. The two covers out of any parent may have different markings.",
+          "reviewer": "site-review-LuOv5PeEQPK5VX6XMl46lwyYfIyoerKolLqnOPgF0eg",
+          "scope": "The question is the full binary restriction of Conjecture 1.3 in the third bullet of Section 5.1, on journal page 611. It includes trees with mixed markings out of a parent.",
+          "source_statement": "Let $(P,\\omega)$ and $(Q,\\eta)$ be finite posets with bijective labels by the integers from one through their respective cardinalities. On each side the undirected Hasse graph is a tree, there is a unique minimal element, and every vertex has zero or two upper covers. If $K_{(P,\\omega)}(\\mathbf{x})=K_{(Q,\\eta)}(\\mathbf{x})$ coefficientwise, must there be an order isomorphism $e\\colon P\\to Q$ with $\\omega(b)<\\omega(a)\\iff\\eta(e(b))<\\eta(e(a))$ for every cover $a\\lessdot_P b$?"
+        },
+        "dependencies": "The interpretation uses the paper’s rooted-tree convention, Definition 2.3 with its cover formulation, its marked-poset isomorphism convention, and equation (3). The target imports Mathlib for its graph, finite-cardinality, finitely supported function, and order-isomorphism notions.",
+        "domains": "Two arbitrary finite partially ordered sets with independently chosen bijective labelings. Lean uses finite types, finite ordinal labels starting at zero, natural-valued assignments, and finitely supported exponent profiles.",
+        "evidence": {
+          "audit_sha256": "9a3ad0c5fa28ccf1712abdd3e24ca4c44dde7c22c169c7e4caa5b4c5e8aa4e47",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b2d4f1cc6dc94d7320016f5783c45840569940157df3f7c11864538f0778aa01"
+        },
+        "nonvacuity": "The singleton and a root with two leaves satisfy the structural hypotheses. The latter can have one strict and one weak outgoing cover and admits assignments obeying both cover inequalities. Transport along a renaming of its vertices provides a pair with equal coefficients.",
+        "preparer": "site-publication-c64968f38d5696bdefd022e86fd7270c483dd6a1",
+        "reviewer": "site-review-LuOv5PeEQPK5VX6XMl46lwyYfIyoerKolLqnOPgF0eg",
+        "source_sha256": "c148e83feda9d4b29d58e05f3cb1fee7b7af442aeed21756512cd5804684b8bd",
+        "target_digest": "999ff1f4cd5597e81b4c82611182ca6ed70120c4dc86426ee9584c4ec5cbbfbb"
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Aval",
+          "Karimatou Djenabou",
+          "Peter R. W. McNamara"
+        ],
+        "locator": "Section Five, subsection One, journal page six hundred eleven, third bullet, the binary tree case of Conjecture One dot Three.",
+        "path": "README.md",
+        "prior_credit": "Aval, Djenabou, and McNamara singled out the binary tree case. Hasebe and Tsujie established the weak and strict cases for rooted trees, as credited in the article. Theorem Four dot Four of the article covers pairs of fair binary trees, whose child edges at each parent all have the same marking.",
+        "revision": "c64968f38d5696bdefd022e86fd7270c483dd6a1",
+        "sha256": "c148e83feda9d4b29d58e05f3cb1fee7b7af442aeed21756512cd5804684b8bd"
+      },
+      "state": "ready",
+      "target_digest": "999ff1f4cd5597e81b4c82611182ca6ed70120c4dc86426ee9584c4ec5cbbfbb"
     }
   }
 }

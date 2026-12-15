@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For either poset, use $P$ for its underlying order and $\\omega$ for its labeling. The labeling is a bijection $\\omega\\colon P\\to\\{1,\\ldots,|P|\\}$.",
+      "id": "finite-labeled-posets",
+      "lean_fragment": "  ∀ (P Q : Type) [Fintype P] [Fintype Q] [PartialOrder P] [PartialOrder Q]\n    (ω : P ≃ Fin (Fintype.card P)) (η : Q ≃ Fin (Fintype.card Q)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose undirected Hasse diagrams are trees.",
+      "id": "undirected-hasse-tree",
+      "lean_fragment": "  let isCover (V : Type) [PartialOrder V] (a b : V) : Prop :=\n    a < b ∧ ¬ ∃ c : V, a < c ∧ c < b\n  let hasseGraph (V : Type) [PartialOrder V] : SimpleGraph V :=\n    { Adj := fun a b => isCover V a b ∨ isCover V b a\n      symm := by\n        constructor\n        intro a b h\n        exact h.elim Or.inr Or.inl\n      loopless := by\n        constructor\n        intro a h\n        have selfCover : isCover V a a := h.elim id id\n        exact (lt_irrefl a) selfCover.1 }\n  let isBinaryRootedTree (V : Type) [PartialOrder V] : Prop :=\n    (hasseGraph V).IsTree ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each poset has a unique minimal element",
+      "id": "unique-minimal-root",
+      "lean_fragment": "(∃! root : V, ∀ v : V, ¬ v < root)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each element has exactly zero or two children. A child of $a$ is an element that covers $a$.",
+      "id": "full-binary-branching",
+      "lean_fragment": "      (∀ v : V,\n        let children := Nat.card { w : V // isCover V v w }\n        children = 0 ∨ children = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cover $a\\lessdot_P b$ is strict when $\\omega(a)>\\omega(b)$ and weak when $\\omega(a)<\\omega(b)$. The two covers from a parent may have different markings.\n\nA $(P,\\omega)$-partition is a map $f\\colon P\\to\\mathbb{Z}_{>0}$ with $f(a)\\le f(b)$ on every cover $a\\lessdot_P b$ and $f(a)<f(b)$ on every strict cover.",
+      "id": "cover-markings-and-partitions",
+      "lean_fragment": "    Nat.card { f : V → ℕ //\n      (∀ a b : V, isCover V a b →\n        f a ≤ f b ∧ (label b < label a → f a < f b)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\nK_{(P,\\omega)}(\\mathbf{x})=\\sum_f\\prod_{i\\ge 1}x_i^{|f^{-1}(i)|},\n$$\nwhere the sum ranges over all such maps and equality is coefficientwise.",
+      "id": "enumerator-coefficients",
+      "lean_fragment": "  let coefficient (V : Type) [Fintype V] [PartialOrder V]\n      (label : V ≃ Fin (Fintype.card V)) (m : ℕ →₀ ℕ) : ℕ :=\n    Nat.card { f : V → ℕ //\n      (∀ a b : V, isCover V a b →\n        f a ≤ f b ∧ (label b < label a → f a < f b)) ∧\n      (∀ i : ℕ, Nat.card { v : V // f v = i } = m i) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does equality $K_{(P,\\omega)}(\\mathbf{x})=K_{(Q,\\eta)}(\\mathbf{x})$ always imply the existence of a poset isomorphism $P\\to Q$ preserving the strict or weak marking of every cover?",
+      "id": "injectivity-up-to-marked-isomorphism",
+      "lean_fragment": "  ∀ (P Q : Type) [Fintype P] [Fintype Q] [PartialOrder P] [PartialOrder Q]\n    (ω : P ≃ Fin (Fintype.card P)) (η : Q ≃ Fin (Fintype.card Q)),\n    isBinaryRootedTree P →\n    isBinaryRootedTree Q →\n    (∀ m : ℕ →₀ ℕ, coefficient P ω m = coefficient Q η m) →\n    ∃ e : P ≃o Q, ∀ a b : P, isCover P a b →\n      (ω b < ω a ↔ η (e b) < η (e a))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c64968f38d5696bdefd022e86fd7270c483dd6a1",
+  "reading": {
+    "en": {
+      "contribution": "This question takes up the full binary case of the authors’ conjecture. It asks whether two rooted trees with the same partition enumerator must be isomorphic in a way that preserves the strict and weak edges. Each vertex has either no children or two, and the two edges from a parent may have different markings.",
+      "credit": "Jean-Christophe Aval, Karimatou Djenabou, and Peter R. W. McNamara singled out this case of their conjecture in the third bullet of Section Five, Subsection One, of Quasisymmetric functions distinguishing trees. Their theorem on fair trees covers pairs of trees in which the edges from each parent share a marking.",
+      "motivation": "A partition enumerator records how order-preserving assignments of positive integers distribute their values across a tree. Some edges require a strict increase. The question asks how much of the tree and its edge markings can be recovered from those counts.",
+      "statement": "Let $(P,\\omega)$ and $(Q,\\eta)$ be finite labeled posets whose undirected Hasse diagrams are trees. Each poset has a unique minimal element, and each element has exactly zero or two children. A child of $a$ is an element that covers $a$.\n\nDoes equality $K_{(P,\\omega)}(\\mathbf{x})=K_{(Q,\\eta)}(\\mathbf{x})$ always imply the existence of a poset isomorphism $P\\to Q$ preserving the strict or weak marking of every cover?",
+      "title": "Partition enumerators distinguish labeled full binary rooted trees"
+    },
+    "zh": {
+      "contribution": "这里考虑作者猜想中的满二叉根树情形。每个顶点要么没有子节点，要么恰有两个子节点，同一父节点连向两个子节点的边可以有不同的标记。问题是，若两棵这样的树具有相同的偏序分拆枚举函数，它们是否必定存在一个保持严格边和弱边标记的偏序同构。",
+      "credit": "让-克里斯托夫·阿瓦尔、卡里马图·杰纳布和彼得·麦克纳马拉在论文《区分树的拟对称函数》第五节第一小节的第三条中提出了这一特例。他们关于公平树的定理适用于每棵树中同一父节点连出的边具有相同标记的情形。",
+      "motivation": "在根树的顶点上赋予正整数，并要求数值沿边不减，其中某些边还要求严格递增。偏序分拆枚举函数按各个正整数出现的次数统计这些赋值。这个问题关心能从这些计数中恢复多少树的结构和边的标记。",
+      "statement": "设 $(P,\\omega)$ 和 $(Q,\\eta)$ 为有限有标号偏序。两者各自的无向 Hasse 图都是树，各有唯一极小元，且每个元素恰有零个或两个孩子。元素 $a$ 的孩子是覆盖 $a$ 的元素。\n\n若 $K_{(P,\\omega)}(\\mathbf{x})=K_{(Q,\\eta)}(\\mathbf{x})$，是否总存在保持每条覆盖边严格或弱标记的偏序同构 $P\\to Q$？",
+      "title": "偏序分拆枚举函数区分有标号的二叉根树"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-130006-F2A9-PartitionEnumeratorsDistinguishLabeledBinaryTrees",
+  "review_scope": {
+    "boundary_cases": "A singleton root is allowed and an empty poset fails the unique-minimal-element condition. A vertex with one child or more than two children is excluded. Exponent profiles of incorrect total degree have zero coefficient.",
+    "correspondence": {
+      "conclusion": "There exists an order isomorphism preserving the marking of every cover.",
+      "correspondence": "The target encodes covers and the undirected Hasse graph directly. Shifting labels and assignment values by one identifies the two indexing conventions. Counts of fibers give the monomial exponents. The order isomorphism and the biconditional for descending labels transport both markings.",
+      "definitions": "The Hasse graph joins two vertices exactly when either covers the other. The root is the unique minimal vertex and children are upper covers. A cover is strict for a label descent and weak for a label ascent. A partition is a positive-integer assignment that is nondecreasing along every cover and strictly increasing along strict covers. A coefficient counts such partitions with the specified multiplicity of each value.",
+      "hypotheses": "Both finite labeled posets independently satisfy the rooted full binary tree conditions. Their enumerators agree at every monomial. The two covers out of any parent may have different markings.",
+      "reviewer": "site-review-LuOv5PeEQPK5VX6XMl46lwyYfIyoerKolLqnOPgF0eg",
+      "scope": "The question is the full binary restriction of Conjecture 1.3 in the third bullet of Section 5.1, on journal page 611. It includes trees with mixed markings out of a parent.",
+      "source_statement": "Let $(P,\\omega)$ and $(Q,\\eta)$ be finite posets with bijective labels by the integers from one through their respective cardinalities. On each side the undirected Hasse graph is a tree, there is a unique minimal element, and every vertex has zero or two upper covers. If $K_{(P,\\omega)}(\\mathbf{x})=K_{(Q,\\eta)}(\\mathbf{x})$ coefficientwise, must there be an order isomorphism $e\\colon P\\to Q$ with $\\omega(b)<\\omega(a)\\iff\\eta(e(b))<\\eta(e(a))$ for every cover $a\\lessdot_P b$?"
+    },
+    "dependencies": "The interpretation uses the paper’s rooted-tree convention, Definition 2.3 with its cover formulation, its marked-poset isomorphism convention, and equation (3). The target imports Mathlib for its graph, finite-cardinality, finitely supported function, and order-isomorphism notions.",
+    "domains": "Two arbitrary finite partially ordered sets with independently chosen bijective labelings. Lean uses finite types, finite ordinal labels starting at zero, natural-valued assignments, and finitely supported exponent profiles.",
+    "nonvacuity": "The singleton and a root with two leaves satisfy the structural hypotheses. The latter can have one strict and one weak outgoing cover and admits assignments obeying both cover inequalities. Transport along a renaming of its vertices provides a pair with equal coefficients.",
+    "preparer": "site-publication-c64968f38d5696bdefd022e86fd7270c483dd6a1",
+    "reviewer": "site-review-LuOv5PeEQPK5VX6XMl46lwyYfIyoerKolLqnOPgF0eg",
+    "source_sha256": "c148e83feda9d4b29d58e05f3cb1fee7b7af442aeed21756512cd5804684b8bd",
+    "target_digest": "999ff1f4cd5597e81b4c82611182ca6ed70120c4dc86426ee9584c4ec5cbbfbb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Aval",
+      "Karimatou Djenabou",
+      "Peter R. W. McNamara"
+    ],
+    "locator": "Section Five, subsection One, journal page six hundred eleven, third bullet, the binary tree case of Conjecture One dot Three.",
+    "path": "README.md",
+    "prior_credit": "Aval, Djenabou, and McNamara singled out the binary tree case. Hasebe and Tsujie established the weak and strict cases for rooted trees, as credited in the article. Theorem Four dot Four of the article covers pairs of fair binary trees, whose child edges at each parent all have the same marking.",
+    "revision": "c64968f38d5696bdefd022e86fd7270c483dd6a1",
+    "sha256": "c148e83feda9d4b29d58e05f3cb1fee7b7af442aeed21756512cd5804684b8bd"
+  },
+  "source_digest": "c148e83feda9d4b29d58e05f3cb1fee7b7af442aeed21756512cd5804684b8bd",
+  "sources": {
+    "README.md": {
+      "sha256": "c148e83feda9d4b29d58e05f3cb1fee7b7af442aeed21756512cd5804684b8bd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isCover (V : Type) [PartialOrder V] (a b : V) : Prop :=\n    a < b ∧ ¬ ∃ c : V, a < c ∧ c < b\n  let hasseGraph (V : Type) [PartialOrder V] : SimpleGraph V :=\n    { Adj := fun a b => isCover V a b ∨ isCover V b a\n      symm := by\n        constructor\n        intro a b h\n        exact h.elim Or.inr Or.inl\n      loopless := by\n        constructor\n        intro a h\n        have selfCover : isCover V a a := h.elim id id\n        exact (lt_irrefl a) selfCover.1 }\n  let isBinaryRootedTree (V : Type) [PartialOrder V] : Prop :=\n    (hasseGraph V).IsTree ∧\n      (∃! root : V, ∀ v : V, ¬ v < root) ∧\n      (∀ v : V,\n        let children := Nat.card { w : V // isCover V v w }\n        children = 0 ∨ children = 2)\n  let coefficient (V : Type) [Fintype V] [PartialOrder V]\n      (label : V ≃ Fin (Fintype.card V)) (m : ℕ →₀ ℕ) : ℕ :=\n    Nat.card { f : V → ℕ //\n      (∀ a b : V, isCover V a b →\n        f a ≤ f b ∧ (label b < label a → f a < f b)) ∧\n      (∀ i : ℕ, Nat.card { v : V // f v = i } = m i) }\n  ∀ (P Q : Type) [Fintype P] [Fintype Q] [PartialOrder P] [PartialOrder Q]\n    (ω : P ≃ Fin (Fintype.card P)) (η : Q ≃ Fin (Fintype.card Q)),\n    isBinaryRootedTree P →\n    isBinaryRootedTree Q →\n    (∀ m : ℕ →₀ ℕ, coefficient P ω m = coefficient Q η m) →\n    ∃ e : P ≃o Q, ∀ a b : P, isCover P a b →\n      (ω b < ω a ↔ η (e b) < η (e a))\n",
+    "state": "preparing",
+    "target_digest": "999ff1f4cd5597e81b4c82611182ca6ed70120c4dc86426ee9584c4ec5cbbfbb"
+  },
+  "target_id": "proposition"
+}
